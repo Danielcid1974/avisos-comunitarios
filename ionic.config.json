@@ -1,0 +1,7 @@
+{
+  "name": "avisos-comunitarios",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

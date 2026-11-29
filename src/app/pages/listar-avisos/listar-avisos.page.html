@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis avisos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/avisos/nuevo">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <p *ngIf="avisos.length === 0" class="ion-padding ion-text-center">
+    Aún no tienes avisos publicados.
+  </p>
+
+  <ion-list *ngIf="avisos.length > 0">
+    <app-aviso-item
+      *ngFor="let aviso of avisos"
+      [aviso]="aviso"
+      (eliminar)="pedirEliminacion($event)">
+    </app-aviso-item>
+  </ion-list>
+</ion-content>

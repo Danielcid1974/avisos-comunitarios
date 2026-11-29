@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/avisos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+    <!-- Título -->
+    <ion-item>
+      <ion-input
+        label="Título"
+        labelPlacement="floating"
+        formControlName="titulo">
+      </ion-input>
+    </ion-item>
+    <p class="error" *ngIf="titulo.touched && titulo.hasError('required')">
+      El título es obligatorio.
+    </p>
+    <p class="error" *ngIf="titulo.touched && titulo.hasError('minlength')">
+      El título debe tener al menos 5 caracteres.
+    </p>
+
+    <!-- Descripción -->
+    <ion-item>
+      <ion-textarea
+        label="Descripción"
+        labelPlacement="floating"
+        rows="4"
+        formControlName="descripcion">
+      </ion-textarea>
+    </ion-item>
+    <p class="error" *ngIf="descripcion.touched && descripcion.hasError('required')">
+      La descripción es obligatoria.
+    </p>
+    <p class="error" *ngIf="descripcion.touched && descripcion.hasError('minlength')">
+      La descripción debe tener al menos 20 caracteres.
+    </p>
+
+    <!-- Fotografía -->
+    <ion-button expand="block" fill="outline" (click)="tomarFoto()">
+      <ion-icon slot="start" name="camera-outline"></ion-icon>
+      Tomar fotografía
+    </ion-button>
+
+    <!-- Caja de altura fija: evita que la imagen empuje o tape el botón de publicar -->
+    <div class="contenedor-vista-previa" *ngIf="foto.value">
+      <ion-img [src]="foto.value"></ion-img>
+    </div>
+
+    <p class="error" *ngIf="foto.touched && foto.hasError('required')">
+      Debes capturar una fotografía.
+    </p>
+
+    <!-- Envío -->
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Publicar aviso
+    </ion-button>
+  </form>
+</ion-content>
